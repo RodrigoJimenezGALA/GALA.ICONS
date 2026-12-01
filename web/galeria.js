@@ -1,9 +1,11 @@
 /* Galería de GALA.ICONS. Plantilla: herramientas/construir.py rellena __LIBRERIAS__ y __VERSION__.
  *
- * Uso en cualquier web (WordPress incluido):
- *   <div id="gala-iconos"></div>
- *   <script src="https://rodrigojimenezgala.github.io/GALA.ICONS/galeria.js" defer></script>
- * Opcional: <div id="gala-iconos" data-libreria="pizarra"></div> para abrir con una librería concreta.
+ * Uso recomendado en otras webs: dentro de un iframe (ver README, «Poner la galería en una web»). El
+ * navegador aísla el marco: este código no puede tocar la página que lo incluye ni sus sesiones.
+ * Dentro de un marco la galería lo detecta sola: avisa de su altura a la página (postMessage) para que
+ * el marco crezca sin scroll propio, quita la barra fija y muestra «Copiado» junto al icono.
+ * Uso directo (sin aislamiento; solo en webs propias sin sesiones de administración):
+ *   <div id="gala-iconos"></div><script src="https://rodrigojimenezgala.github.io/GALA.ICONS/galeria.js" defer></script>
  *
  * Todo el CSS va acotado a #gala-iconos y los dibujos son máscaras CSS: el tema de la web no los altera
  * (lecciones del montaje en Divi, 30-11-2026). Los datos de cada librería se cargan con una etiqueta
@@ -13,6 +15,7 @@
   "use strict";
   var LIBRERIAS = __LIBRERIAS__;
   var VERSION = "__VERSION__";
+  var INCRUSTADA = window.self !== window.top;
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/galeria\.js(\?.*)?$/, "");
 
   var FONDOS = [
@@ -69,6 +72,10 @@
     "#gala-iconos .gi-vacio,#gala-iconos .gi-cargando{color:var(--grafito);font-size:15px;padding:30px 0;margin:0}",
     "#gala-iconos .gi-aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--amarillo)!important;color:var(--negro);font-weight:700;font-size:14px;padding:10px 16px;border-radius:6px;opacity:0;transition:.18s;pointer-events:none;z-index:99999}",
     "#gala-iconos .gi-aviso.ver{opacity:1;transform:translateX(-50%) translateY(0)}",
+    "#gala-iconos.gi-incrustada .gi-barra{position:static}",
+    "#gala-iconos.gi-incrustada .gi-aviso{display:none}",
+    "#gala-iconos .gi-icono.copiado .gi-nombre{opacity:1;background:var(--amarillo)!important;color:var(--negro)}",
+    "#gala-iconos .gi-icono.copiado .gi-nombre::after{border-bottom-color:var(--amarillo)}",
     "#gala-iconos .gi-pie{padding:0 32px 40px;margin:0;font-size:12px;color:var(--grafito);max-width:900px}",
     "@media(max-width:600px){#gala-iconos .gi-cab,#gala-iconos .gi-barra,#gala-iconos .gi-cuerpo,#gala-iconos .gi-pie{padding-left:16px;padding-right:16px}#gala-iconos input[type=search]{min-width:0;width:100%}#gala-iconos .gi-derecha{margin-left:0}}"
   ].join("\n");
@@ -110,7 +117,16 @@
     if (!document.getElementById("gala-iconos-css")) {
       document.head.appendChild(el("style", { id: "gala-iconos-css", texto: CSS }));
     }
-    var pedida = raiz.getAttribute("data-libreria");
+    if (INCRUSTADA) {
+      raiz.classList.add("gi-incrustada");
+      var avisarAltura = function () {
+        // Se mide la galería, no la ventana del marco: si no, el marco nunca encogería al filtrar.
+        window.parent.postMessage({ tipo: "gala-iconos-altura", altura: Math.ceil(raiz.getBoundingClientRect().bottom + window.scrollY) }, "*");
+      };
+      if (window.ResizeObserver) new ResizeObserver(avisarAltura).observe(raiz);
+      window.addEventListener("load", avisarAltura);
+    }
+    var pedida = raiz.getAttribute("data-libreria") || new URLSearchParams(location.search).get("libreria");
     var actual = LIBRERIAS.filter(function (l) { return l.clave === pedida; })[0] || LIBRERIAS[0];
 
     var titulo = el("h1", {}, []);
@@ -172,10 +188,19 @@
       cuenta.textContent = n + " de " + celdas.length;
     }
     var reloj = null;
-    function avisar(t) { aviso.textContent = t; aviso.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(function () { aviso.classList.remove("ver"); }, 1600); }
-    function copiar(nombre) {
-      if (navigator.clipboard) navigator.clipboard.writeText(nombre).then(function () { avisar("Copiado: " + nombre); }, function () { avisar("Nombre: " + nombre); });
-      else avisar("Nombre: " + nombre);
+    function avisar(t, celda) {
+      aviso.textContent = t; aviso.classList.add("ver");
+      var etiqueta = celda && celda.querySelector(".gi-nombre");
+      if (etiqueta) { etiqueta.textContent = t; celda.classList.add("copiado"); }
+      clearTimeout(reloj);
+      reloj = setTimeout(function () {
+        aviso.classList.remove("ver");
+        if (etiqueta) { etiqueta.textContent = celda.dataset.nombre; celda.classList.remove("copiado"); }
+      }, 1600);
+    }
+    function copiar(nombre, celda) {
+      if (navigator.clipboard) navigator.clipboard.writeText(nombre).then(function () { avisar("Copiado: " + nombre, celda); }, function () { avisar("Nombre: " + nombre, celda); });
+      else avisar("Nombre: " + nombre, celda);
     }
     function pintar(lib, datos) {
       raiz.querySelector(".gi-lib-titulo").textContent = lib.titulo;
@@ -191,8 +216,8 @@
         dibujo.style.setProperty("--m", "url(data:image/svg+xml;base64," + i.m + ")");
         var c = el("div", { clase: "gi-icono", tabindex: "0", role: "button", "aria-label": i.n, "data-nombre": i.n, "data-buscar": i.b },
           [dibujo, el("span", { clase: "gi-nombre", texto: i.n })]);
-        c.addEventListener("click", function () { copiar(i.n); });
-        c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copiar(i.n); } });
+        c.addEventListener("click", function () { copiar(i.n, c); });
+        c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copiar(i.n, c); } });
         rejilla.appendChild(c);
         return c;
       });
