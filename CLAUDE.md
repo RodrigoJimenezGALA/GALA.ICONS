@@ -1,0 +1,75 @@
+# CLAUDE.md — GALA.ICONS
+
+Mapa para Claude. Este repo son **las librerías de iconos de GALA** y la galería web donde se
+consultan. Cada librería se dibuja por código, se compila en una fuente con ligaduras (se escribe
+`coche` y aparece el icono) y se publica sola en GitHub Pages al cambiar `main`.
+
+## Relación con GALA.REPO
+
+- **GALA.REPO es el cerebro de GALA** y la fuente de marca. Antes de diseñar un icono o una librería se
+  leen allí `CLAUDE.md`, `contexto/design.md` y `contexto/marca.md`. Nada visual fuera de `design.md`
+  ni nada verbal fuera de `marca.md`: si falta, se pregunta.
+- Este repo **no tiene Project de Claude propio**: se trabaja desde el Project «GALA», conectando los
+  dos repos (decisión del usuario, 01-12-2026; registrada en GALA.REPO, `contexto/decisiones.md`).
+- Copia de tokens de `design.md` que usa la galería (`web/galeria.js`): `negro-gala` `#1A1A1A`,
+  `amarillo-gala` `#FDC300`, `blanco` `#FFFFFF`, `hueso` `#F5F5F3`, `grafito` `#424242`. Si cambian en
+  `design.md`, se actualizan aquí por PR.
+- La obra (fuentes compiladas, exportaciones para el equipo) va en Drive:
+  `GALA AI Labs/proyectos/herramientas-internas/iconos/` (sin año; GALA.REPO, CLAUDE.md).
+
+## Estructura
+
+```
+CLAUDE.md                 Este mapa.
+README.md                 Qué es el repo y cómo se usa, para personas.
+requirements.txt          Dependencias de Python para compilar.
+librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/.
+  iconos.py               Catálogo (geometría, nombres, etiquetas, categorías), estilo, validar() y
+                          los datos de la librería (CLAVE, TITULO, DESCRIPCION, FUENTE).
+  reglas.md               Reglas de diseño de la librería. Se leen antes de dibujar.
+  correcciones.md         Cada corrección del usuario, convertida en regla.
+  plan.md                 Lista de iconos previstos y dibujados.
+herramientas/
+  construir.py            Construye la web (_site/) con todas las librerías.
+  fuente.py               Compila una librería en .otf y .woff2 con ligaduras.
+web/
+  galeria.js              La galería (plantilla: construir.py le añade las librerías y la versión).
+  index.html              Página de la galería en GitHub Pages.
+.github/workflows/publicar.yml   Compila en cada PR; compila y publica en cada cambio de main.
+```
+
+## Cómo se trabaja
+
+- **Añadir o corregir un icono:** leer `reglas.md` y `correcciones.md` de su librería; dibujar en
+  `iconos.py`; renderizar a 120 y 24 px y compararlo con sus vecinos; pasar el checklist de
+  `reglas.md`. El nombre (minúsculas, guiones, sin tildes) es también su ligadura en la fuente.
+- **Corrección del usuario:** va a `correcciones.md` de la librería como regla; si vale para todos sus
+  iconos, también a `reglas.md`.
+- **Librería nueva:** carpeta `librerias/<clave>/` con un `iconos.py` que exponga lo mismo que el de
+  `pizarra` (CLAVE igual al nombre de la carpeta, TITULO, DESCRIPCION, FUENTE, LADO, INTENSIDAD,
+  ICONOS, CATEGORIAS, `categoria()`, `svg()`, `validar()`), más sus `reglas.md`, `correcciones.md` y
+  `plan.md`. La galería la añade sola a su selector. Su estilo y su nombre los decide el usuario.
+- **Comprobar antes de subir:** `python3 herramientas/construir.py` (se niega a construir si
+  `validar()` encuentra problemas en cualquier librería).
+- **Publicar:** fusionar en `main`. El workflow publica en
+  https://rodrigojimenezgala.github.io/GALA.ICONS/ en un par de minutos.
+
+## La galería en otras webs
+
+```html
+<div id="gala-iconos"></div>
+<script src="https://rodrigojimenezgala.github.io/GALA.ICONS/galeria.js" defer></script>
+```
+
+En la web de GALA Autoescuela va en un módulo «Código» de Divi, en
+https://autoescuelagala.com/iconos-gala/. Lecciones del montaje en Divi (30-11-2026): todo el CSS va
+acotado a `#gala-iconos`, con `!important` donde el tema pisa (botones, campos, barra de tamaño), y
+los dibujos son máscaras CSS para que el tema no pueda ocultarlos. `data-libreria="<clave>"` en el div
+abre la galería con esa librería.
+
+## Convenciones
+
+- Todo en español; los mensajes de commit, en inglés (Conventional Commits).
+- Todo cambio por rama y pull request (skill `github-workflow`); nunca directo a `main`.
+- Las decisiones de estilo, nombres y marca son del usuario: Claude propone con su recomendación.
+- Repo público: sin datos personales, contraseñas ni tokens.
