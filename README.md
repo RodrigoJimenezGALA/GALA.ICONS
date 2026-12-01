@@ -24,12 +24,23 @@ https://autoescuelagala.com/iconos-gala/
 
 ## Poner la galería en una web
 
+Dentro de un marco (iframe). El navegador aísla el marco: el código de la galería no puede tocar la
+página que lo incluye ni sus sesiones, aunque algún día cambiara. Se pega tal cual (está también en
+`web/incrustar.html`):
+
 ```html
-<div id="gala-iconos"></div>
-<script src="https://rodrigojimenezgala.github.io/GALA.ICONS/galeria.js" defer></script>
+<iframe id="gala-iconos-marco" src="https://rodrigojimenezgala.github.io/GALA.ICONS/" title="Galería de iconos GALA" style="width:100%;height:1600px;border:0;display:block" allow="clipboard-write" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe>
+<script>window.addEventListener("message",function(e){if(e.origin!=="https://rodrigojimenezgala.github.io"||!e.data||e.data.tipo!=="gala-iconos-altura"){return;}document.getElementById("gala-iconos-marco").style.height=Number(e.data.altura)+"px";});</script>
 ```
 
-Se actualiza sola cuando cambia este repo.
+- La galería avisa de su altura y el script ajusta el marco: no aparece un segundo scroll. El script
+  solo atiende mensajes de `rodrigojimenezgala.github.io` y solo cambia la altura.
+- `sandbox` impide además que el marco cambie la página que lo contiene; deja ejecutar la galería,
+  copiar el nombre (`clipboard-write`) y descargar la fuente y los SVG.
+- Se actualiza sola cuando cambia este repo. Con `?libreria=<clave>` al final de la dirección del
+  marco, abre con esa librería.
+- Dentro del marco la barra de búsqueda no queda fija al hacer scroll (decisión del usuario,
+  01-12-2026, a cambio del aislamiento).
 
 ## Construir en local
 

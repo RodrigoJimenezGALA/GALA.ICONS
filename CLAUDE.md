@@ -56,16 +56,17 @@ web/
 
 ## La galería en otras webs
 
-```html
-<div id="gala-iconos"></div>
-<script src="https://rodrigojimenezgala.github.io/GALA.ICONS/galeria.js" defer></script>
-```
+Siempre dentro de un iframe: el código para pegar está en `web/incrustar.html` y en el README. El
+marco aísla la galería de la web que la incluye (decisión del usuario, 01-12-2026, por seguridad: un
+script cargado directamente correría con los permisos de la web y de sus sesiones de administración).
+Dentro del marco la galería avisa de su altura con `postMessage` y el script del marco solo acepta ese
+mensaje de `rodrigojimenezgala.github.io`. No se ofrece el script directo para webs con sesiones.
 
 En la web de GALA Autoescuela va en un módulo «Código» de Divi, en
 https://autoescuelagala.com/iconos-gala/. Lecciones del montaje en Divi (30-11-2026): todo el CSS va
 acotado a `#gala-iconos`, con `!important` donde el tema pisa (botones, campos, barra de tamaño), y
-los dibujos son máscaras CSS para que el tema no pueda ocultarlos. `data-libreria="<clave>"` en el div
-abre la galería con esa librería.
+los dibujos son máscaras CSS. El script inline de `incrustar.html` va en una línea y sin `&`, `<` ni
+`>`, porque WordPress y Divi reescriben esos caracteres al guardar.
 
 ## Convenciones
 
