@@ -50,3 +50,10 @@ Notas:
 - La cruz roja sobre blanco es un emblema protegido: lo sanitario se representa con objetos
   (`botiquin`, `estetoscopio`), no con la cruz sola. La cruz de `ambulancia` va dentro del vehículo
   (por confirmar con el usuario si se mantiene).
+
+## Bajo demanda
+
+Iconos que pide un encargo y no estaban en el plan. Cada uno entra con el encargo que lo pidió.
+
+✓ avion-papel (02-12-2026, para la última diapositiva de `carrusel-caliope` en GALA.REPO: «Mándaselo a
+quien necesite saber esto»)

@@ -544,6 +544,10 @@ ICONOS = {
     "cerrar": dict(etiquetas=["cancelar", "no-incluido", "error", "aspa"], trazos=[
         linea((11, 11), (37, 37)), linea((37, 11), (11, 37)),
     ]),
+    # ---- Bajo demanda (02-12-2026): iconos que pide un encargo ----
+    "avion-papel": dict(etiquetas=["enviar", "compartir", "mandar", "mensaje", "redes"], trazos=[
+        forma((44, 6), (4, 24), (18, 27)), linea((44, 6), (18, 27), (24, 40), (44, 6)), linea((18, 27), (16, 37)),
+    ]),
     "flecha": dict(etiquetas=["siguiente", "ir", "continuar", "direccion"], trazos=[
         linea((6, 24), (40, 24)), linea((28.5, 12.5), (40.5, 24), (28.5, 35.5)),
     ]),
@@ -743,7 +747,7 @@ CATEGORIAS = {
     "contacto": dict(titulo="Contacto y sedes", sinonimos=["sede", "sedes", "comunicacion", "atencion", "web"],
                   iconos=["ubicacion", "telefono", "email", "web", "chat", "horario", "sede", "casa", "usuario", "buscar", "informacion", "mapa"]),
     "acciones": dict(titulo="Acciones y avisos", sinonimos=["interfaz", "botones", "avisos", "iconos-web"],
-                  iconos=["check", "cerrar", "flecha", "descarga", "estrella", "euro", "regalo"]),
+                  iconos=["check", "cerrar", "flecha", "descarga", "estrella", "euro", "regalo", "avion-papel"]),
 }
 
 
