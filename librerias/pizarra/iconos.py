@@ -546,7 +546,7 @@ ICONOS = {
     ]),
     # ---- Bajo demanda (02-12-2026): iconos que pide un encargo ----
     "avion-papel": dict(etiquetas=["enviar", "compartir", "mandar", "mensaje", "redes"], trazos=[
-        forma((44, 6), (4, 24), (18, 27)), linea((44, 6), (18, 27), (24, 40), (44, 6)), linea((18, 27), (16, 37)),
+        forma((43, 6), (5, 21), (18, 28), (30, 41)), linea((43, 6), (18, 28)), linea((18, 28), (18, 39), (24.5, 33)),
     ]),
     "flecha": dict(etiquetas=["siguiente", "ir", "continuar", "direccion"], trazos=[
         linea((6, 24), (40, 24)), linea((28.5, 12.5), (40.5, 24), (28.5, 35.5)),
