@@ -16,6 +16,11 @@ consultan. Cada librería se dibuja por código, se compila en una fuente con li
   `design.md`, se actualizan aquí por PR.
 - La obra (fuentes compiladas, exportaciones para el equipo) va en Drive:
   `GALA AI Labs/proyectos/herramientas-internas/iconos/` (sin año; GALA.REPO, CLAUDE.md).
+- **Qué iconos usa GALA** (decisión del usuario, 02-12-2026; GALA.REPO, `contexto/decisiones.md` y
+  `contexto/design.md`, «Iconos Lucide»): lo corporativo (web, señalética, carteles, flyers, informes)
+  usa **Lucide**, librería externa de código abierto. «Pizarra» queda, de momento, para uso interno y
+  la plantilla de redes `carrusel-caliope`. Si Lucide entra en la galería y dónde viven los iconos
+  que le falten: por decidir. No se empieza otra librería propia sin que el usuario lo pida.
 
 ## Estructura
 
