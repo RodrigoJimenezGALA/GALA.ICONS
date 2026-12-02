@@ -11,6 +11,10 @@ https://autoescuelagala.com/iconos-gala/
 | --- | --- | --- | --- |
 | Pizarra | 100 | GALA Iconos-Pizarra | Trazo de rotulador, intensidad de mano «media» |
 
+«Pizarra» es, de momento, para uso interno y para la plantilla de redes de carruseles. Para lo
+corporativo (web, señalética, carteles, flyers, informes) GALA usa [Lucide](https://lucide.dev),
+librería de iconos de código abierto (decisión del 02-12-2026).
+
 ## Usar los iconos
 
 - **En la galería:** pasa el ratón para ver el nombre y haz clic para copiarlo. Busca por nombre,
