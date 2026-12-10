@@ -42,7 +42,8 @@ def librerias() -> list:
         spec.loader.exec_module(mod)
         assert mod.CLAVE == ruta.parent.name, f"{ruta}: CLAVE ({mod.CLAVE}) no coincide con su carpeta"
         libs.append(mod)
-    return libs
+    # La primera es la que abre la galería. Una librería puede pedir ir detrás con ORDEN (0 si no lo dice).
+    return sorted(libs, key=lambda m: (getattr(m, "ORDEN", 0), m.CLAVE))
 
 
 def datos_galeria(lib) -> dict:
