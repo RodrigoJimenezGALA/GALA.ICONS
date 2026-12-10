@@ -19,8 +19,10 @@ consultan. Cada librería se dibuja por código, se compila en una fuente con li
 - **Qué iconos usa GALA** (decisión del usuario, 02-12-2026; GALA.REPO, `contexto/decisiones.md` y
   `contexto/design.md`, «Iconos Lucide»): lo corporativo (web, señalética, carteles, flyers, informes)
   usa **Lucide**, librería externa de código abierto. «Pizarra» queda, de momento, para uso interno y
-  la plantilla de redes `carrusel-caliope`. Si Lucide entra en la galería y dónde viven los iconos
-  que le falten: por decidir. No se empieza otra librería propia sin que el usuario lo pida.
+  la plantilla de redes `carrusel-caliope`. Los iconos que le falten a Lucide se dibujan en su estilo
+  y viven aquí, en la librería `lucide` (decisión del usuario, 10-12-2026). Los iconos de Lucide no
+  se copian: si Lucide entero entra en la galería sigue por decidir. No se empieza otra librería
+  propia sin que el usuario lo pida.
 
 ## Estructura
 
@@ -28,7 +30,7 @@ consultan. Cada librería se dibuja por código, se compila en una fuente con li
 CLAUDE.md                 Este mapa.
 README.md                 Qué es el repo y cómo se usa, para personas.
 requirements.txt          Dependencias de Python para compilar.
-librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/.
+librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/ y lucide/ (propios en estilo Lucide).
   iconos.py               Catálogo (geometría, nombres, etiquetas, categorías), estilo, validar() y
                           los datos de la librería (CLAVE, TITULO, DESCRIPCION, FUENTE).
   reglas.md               Reglas de diseño de la librería. Se leen antes de dibujar.
@@ -53,7 +55,8 @@ web/
 - **Librería nueva:** carpeta `librerias/<clave>/` con un `iconos.py` que exponga lo mismo que el de
   `pizarra` (CLAVE igual al nombre de la carpeta, TITULO, DESCRIPCION, FUENTE, LADO, INTENSIDAD,
   ICONOS, CATEGORIAS, `categoria()`, `svg()`, `validar()`), más sus `reglas.md`, `correcciones.md` y
-  `plan.md`. La galería la añade sola a su selector. Su estilo y su nombre los decide el usuario.
+  `plan.md`. La galería la añade sola a su selector y abre con la primera: una librería va detrás si
+  declara `ORDEN` (hoy, `lucide`). Su estilo y su nombre los decide el usuario.
 - **Comprobar antes de subir:** `python3 herramientas/construir.py` (se niega a construir si
   `validar()` encuentra problemas en cualquier librería).
 - **Publicar:** fusionar en `main`. El workflow publica en
