@@ -10,6 +10,7 @@ https://autoescuelagala.com/iconos-gala/
 | Librería | Iconos | Fuente | Estilo |
 | --- | --- | --- | --- |
 | Pizarra | 100 | GALA Iconos-Pizarra | Trazo de rotulador, intensidad de mano «media» |
+| Lucide (propios) | 1 | GALA Iconos-Lucide | Estilo Lucide: lienzo de 24, trazo de 2. Solo lo que Lucide no tiene |
 
 «Pizarra» es, de momento, para uso interno y para la plantilla de redes de carruseles. Para lo
 corporativo (web, señalética, carteles, flyers, informes) GALA usa [Lucide](https://lucide.dev),
