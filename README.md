@@ -55,10 +55,16 @@ python3 herramientas/construir.py   # deja la web en _site/
 ```
 
 Para comprobar lo mismo que el CI antes de abrir un PR: `python3 herramientas/comprobar.py`
-(necesita PyYAML). Escribe una línea por paso:
+(necesita PyYAML). Escribe una línea por paso. Los pasos `uses` del CI (checkout, Python 3.12,
+publicar) preparan o publican en la máquina de GitHub: aquí no se lanzan y salen como `SKIP`, así que
+en local se usa el Python del ordenador.
 
 ```
+SKIP actions/checkout@v4 (paso «uses» del CI: aquí no se lanza)
+SKIP actions/setup-python@v5 (paso «uses» del CI: aquí no se lanza)
 PASS pip install -r requirements.txt (2.0 s)
 PASS python herramientas/construir.py _site (12.4 s)
+SKIP actions/upload-pages-artifact@v3 (paso «uses» del CI: aquí no se lanza)
+SKIP actions/deploy-pages@v4 (paso «uses» del CI: aquí no se lanza)
 PASS comprobar: 2 de 2 en verde
 ```
