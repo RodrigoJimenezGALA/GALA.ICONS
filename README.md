@@ -53,3 +53,12 @@ página que lo incluye ni sus sesiones, aunque algún día cambiara. Se pega tal
 pip install -r requirements.txt
 python3 herramientas/construir.py   # deja la web en _site/
 ```
+
+Para comprobar lo mismo que el CI antes de abrir un PR: `python3 herramientas/comprobar.py`
+(necesita PyYAML). Escribe una línea por paso:
+
+```
+PASS pip install -r requirements.txt (2.0 s)
+PASS python herramientas/construir.py _site (12.4 s)
+PASS comprobar: 2 de 2 en verde
+```

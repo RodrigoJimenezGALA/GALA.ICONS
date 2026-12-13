@@ -37,6 +37,7 @@ librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/ y lucide/ (pr
   correcciones.md         Cada corrección del usuario, convertida en regla.
   plan.md                 Lista de iconos previstos y dibujados.
 herramientas/
+  comprobar.py            Lanza los pasos del CI con una línea PASS/FAIL por paso (y test_comprobar.py).
   construir.py            Construye la web (_site/) con todas las librerías.
   fuente.py               Compila una librería en .otf y .woff2 con ligaduras.
 web/
@@ -57,8 +58,14 @@ web/
   ICONOS, CATEGORIAS, `categoria()`, `svg()`, `validar()`), más sus `reglas.md`, `correcciones.md` y
   `plan.md`. La galería la añade sola a su selector y abre con la primera: una librería va detrás si
   declara `ORDEN` (hoy, `lucide`). Su estilo y su nombre los decide el usuario.
-- **Comprobar antes de subir:** `python3 herramientas/construir.py` (se niega a construir si
-  `validar()` encuentra problemas en cualquier librería).
+- **Comprobar antes de subir:** `python3 herramientas/comprobar.py`. Lanza los pasos del CI, leídos
+  de `.github/workflows/publicar.yml`, con una línea `PASS`/`FAIL`/`SKIP` por paso, y su salida va en
+  el PR. Entre ellos está `construir.py`, que se niega a construir si `validar()` encuentra problemas
+  en cualquier librería.
+- **Un fallo se arregla en dos pasos:** primero se demuestra en rojo (una prueba, o `validar()` o
+  `comprobar.py` en `FAIL`) y después se arregla y se enseña en verde. Si solo se ve en el dibujo, se
+  enseñan las capturas de antes y después (decisión del usuario, 14-12-2026; GALA.REPO,
+  `contexto/decisiones.md`).
 - **Publicar:** fusionar en `main`. El workflow publica en
   https://rodrigojimenezgala.github.io/GALA.ICONS/ en un par de minutos.
 
