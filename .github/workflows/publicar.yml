@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python herramientas/tamano_claude_md.py
       - run: pip install -r requirements.txt
       - run: python herramientas/construir.py _site
       - if: github.event_name != 'pull_request'
