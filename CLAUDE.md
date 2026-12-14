@@ -37,6 +37,7 @@ librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/ y lucide/ (pr
   correcciones.md         Cada corrección del usuario, convertida en regla.
   plan.md                 Lista de iconos previstos y dibujados.
 herramientas/
+  tamano_claude_md.py     Falla si este CLAUDE.md pasa de 16 KB (lo lanza el CI).
   comprobar.py            Lanza los pasos del CI con una línea PASS/FAIL por paso (y test_comprobar.py).
   construir.py            Construye la web (_site/) con todas las librerías.
   fuente.py               Compila una librería en .otf y .woff2 con ligaduras.
