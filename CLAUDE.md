@@ -9,6 +9,9 @@ consultan. Cada librería se dibuja por código, se compila en una fuente con li
 - **GALA.REPO es el cerebro de GALA** y la fuente de marca. Antes de diseñar un icono o una librería se
   leen allí `CLAUDE.md`, `contexto/design.md` y `contexto/marca.md`. Nada visual fuera de `design.md`
   ni nada verbal fuera de `marca.md`: si falta, se pregunta.
+- **Dónde está GALA.REPO:** en `D:\repositorios\GALA.REPO` (PC de Rodri). Antes de empezar se
+  actualiza con `git -C D:\repositorios\GALA.REPO pull --ff-only` y se lee de ahí; desde este repo
+  solo se lee. Si no se puede, se dice y se lee desde GitHub.
 - Este repo **no tiene Project de Claude propio**: se trabaja desde el Project «GALA», conectando los
   dos repos (decisión del usuario, 01-12-2026; registrada en GALA.REPO, `contexto/decisiones.md`).
 - Copia de tokens de `design.md` que usa la galería (`web/galeria.js`): `negro-gala` `#1A1A1A`,
@@ -28,6 +31,7 @@ consultan. Cada librería se dibuja por código, se compila en una fuente con li
 
 ```
 CLAUDE.md                 Este mapa.
+AGENTS.md, GEMINI.md      Para Codex y Gemini: remiten a este mapa y dicen dónde está GALA.REPO.
 README.md                 Qué es el repo y cómo se usa, para personas.
 requirements.txt          Dependencias de Python para compilar.
 librerias/<clave>/        Una carpeta por librería. Hoy: pizarra/ y lucide/ (propios en estilo Lucide).
