@@ -35,6 +35,17 @@ en una carpeta temporal, o `gh api`), no de memoria.
 5. **No toques `CLAUDE.md`** salvo que el usuario lo pida en la tarea.
 6. **Si algo no se puede comprobar, dilo** («no verificado»). No rellenes con suposiciones.
 
+## Cuando te piden revisar
+
+En software, Claude programa y Codex revisa. La norma completa está en la skill `working-system`, §5,
+puerta 3 (en GALA.REPO, `skills/working-system/SKILL.md`). Si el encargo es revisar:
+
+- **No cambies nada**: ni archivos, ni commits, ni ramas, ni comentarios en el PR. Las costumbres de
+  arriba sobre crear rama y abrir PR no se aplican.
+- Revisa el encargo y los cambios con `skills/quality-gate/references/reviewer-rubric.md` de GALA.REPO y
+  responde con su formato, en español. Cada fallo, con su archivo, su línea y su prueba.
+- Lo que no puedas leer o ejecutar va en «NOT REVIEWED». No lo des por bueno.
+
 ## Con varios agentes a la vez
 
 Cada agente trabaja en su propia rama. Dos agentes no tocan los mismos archivos a la vez. Si una
