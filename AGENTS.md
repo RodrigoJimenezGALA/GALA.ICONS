@@ -37,7 +37,8 @@ en una carpeta temporal, o `gh api`), no de memoria.
 
 ## Cuando te piden revisar
 
-En software, Claude programa y Codex revisa. La norma completa está en la skill `working-system`, §5,
+En software, quien hace el trabajo no lo revisa: si se puede, revisa el otro proveedor (Claude o GPT),
+siempre en una sesión nueva. La norma completa está en la skill `working-system`, §5,
 puerta 3 (en GALA.REPO, `skills/working-system/SKILL.md`). Si el encargo es revisar:
 
 - **No cambies nada**: ni archivos, ni commits, ni ramas, ni comentarios en el PR. Las costumbres de

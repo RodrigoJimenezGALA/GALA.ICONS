@@ -71,9 +71,9 @@ web/
   `comprobar.py` en `FAIL`) y después se arregla y se enseña en verde. Si solo se ve en el dibujo, se
   enseñan las capturas de antes y después (decisión del usuario, 14-12-2026; GALA.REPO,
   `contexto/decisiones.md`).
-- **Claude programa y Codex revisa.** Antes de dar un PR por listo se sigue la puerta 3 de
-  `working-system` (GALA.REPO, `skills/working-system/SKILL.md`, §5): quién revisa si no hay Codex, qué
-  es un cambio mínimo y cuándo se para.
+- **Quien hace el trabajo no lo revisa.** Si se puede, revisa el otro proveedor (Claude o GPT), siempre
+  en una sesión nueva. Antes de dar un PR por listo se sigue la puerta 3 de `working-system` (GALA.REPO,
+  `skills/working-system/SKILL.md`, §5): quién revisa en cada caso, qué es un cambio mínimo y cuándo se para.
 - **Publicar:** fusionar en `main`. El workflow publica en
   https://rodrigojimenezgala.github.io/GALA.ICONS/ en un par de minutos.
 
