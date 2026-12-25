@@ -1,3 +1,10 @@
 _site/
 __pycache__/
 *.pyc
+
+# Secretos y ajustes personales de Claude Code: solo en el PC de cada uno.
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+CLAUDE.local.md
